@@ -1,0 +1,4 @@
+{
+  "rows_analyzed": 200,
+  "conventions": "sample variance/std (ddof=1); skewness g1; IQR outlier rule 1.5; outliers flagged not removed"
+}

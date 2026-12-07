@@ -1,0 +1,21 @@
+{
+  "raw_folder": "C:\\Users\\ADMIN\\Documents\\mimii_raw\\fan\\fan\\test",
+  "filter": {
+    "split": "test",
+    "sections": [
+      "section_00"
+    ],
+    "domains": [
+      "source",
+      "target"
+    ]
+  },
+  "wav_files_in_folder": 600,
+  "name_not_recognized": [],
+  "excluded_by_filter": 400,
+  "read_failures": [],
+  "feature_failures": [],
+  "files_after_filter": 200,
+  "rows_written": 200,
+  "extraction_seconds": 6.05
+}

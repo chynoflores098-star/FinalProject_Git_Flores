@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Methodology | AIM-02{% endblock %}
+
+{% block content %}
+<section class="panel anim-fade-up">
+  <h2>Methodology &amp; System Architecture ({{ topic_id }})</h2>
+  <p>
+    This application extends the Laboratory Activity 10 Flask authentication foundation into an
+    acoustic anomaly analysis suite for <strong>AIM-02</strong>[cite: 5, 19].
+  </p>
+  <h3>Pipeline Stages</h3>
+  <ol class="step-list">
+    <li><strong>Feature Extraction:</strong> Extracts acoustic features into CSV format.</li>
+    <li><strong>Cleaning &amp; Filtering:</strong> Applies the unique filter, handles missing/invalid entries, and removes duplicates.</li>
+    <li><strong>Statistical Analysis:</strong> Computes descriptive metrics, spread, skewness, IQR outlier flags, correlations, and group comparisons with NumPy.</li>
+    <li><strong>Visualization &amp; Export:</strong> Produces static PNG plots, interactive HTML animations, and tabular CSV/JSON summaries under <code>outputs/</code>.</li>
+  </ol>
+  <h3>Limitations</h3>
+  <p class="muted">
+    Statistical outliers and group differences describe observed patterns in the filtered subset and do not by themselves confirm hardware faults or causal relationships[cite: 9, 19].
+  </p>
+</section>
+{% endblock %}

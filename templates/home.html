@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Home | AIM-02 Analytics{% endblock %}
+
+{% block content %}
+<section class="hero-card anim-fade-up">
+  <p class="eyebrow">{{ pillar }}</p>
+  <h2>Automated Acoustic Feature Extraction &amp; Statistical Anomaly Analysis ({{ topic_id }})</h2>
+  <p class="lead">
+    This web application pairs a modular Python data pipeline with a protected Flask analytics workspace
+    to inspect acoustic signals, compare operating groups, and review static and animated visualizations.
+  </p>
+  <div class="hero-actions">
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('dashboard') }}" class="btn-primary">Open Research Dashboard</a>
+      <a href="{{ url_for('dataset') }}" class="btn-secondary">Explore Dataset &amp; Tables</a>
+    {% else %}
+      <a href="{{ url_for('login') }}" class="btn-primary">Sign In to Dashboard</a>
+      <a href="{{ url_for('register') }}" class="btn-secondary">Create Account</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

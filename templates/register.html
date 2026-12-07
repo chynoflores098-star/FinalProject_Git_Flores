@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up | AIM-02 Analytics{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-visual anim-pulse-glow">
+    <div class="waveform-bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <h3>Researcher Registration</h3>
+    <p>Create an account to access protected AIM-02 statistical tables, static plots, and interactive animations.</p>
+  </div>
+
+  <div class="auth-card anim-slide-in">
+    <h2>Sign Up</h2>
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+
+      <div class="form-field">
+        {{ form.email.label }}
+        {{ form.email(class="input-control", placeholder="researcher@example.edu") }}
+        {% for err in form.email.errors %}
+          <small class="field-error">{{ err }}</small>
+        {% endfor %}
+      </div>
+
+      <div class="form-field">
+        {{ form.password.label }}
+        {{ form.password(class="input-control", placeholder="At least 8 characters") }}
+        {% for err in form.password.errors %}
+          <small class="field-error">{{ err }}</small>
+        {% endfor %}
+      </div>
+
+      <div class="form-field">
+        {{ form.confirm_password.label }}
+        {{ form.confirm_password(class="input-control", placeholder="Re-enter password") }}
+        {% for err in form.confirm_password.errors %}
+          <small class="field-error">{{ err }}</small>
+        {% endfor %}
+      </div>
+
+      {{ form.submit(class="btn-primary full-width") }}
+    </form>
+
+    <p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Sign In</a></p>
+  </div>
+</div>
+{% endblock %}

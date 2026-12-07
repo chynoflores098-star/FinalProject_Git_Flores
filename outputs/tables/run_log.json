@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "error": null,
+  "notes": [],
+  "steps": [
+    {
+      "step": "extract features (audio -> CSV)",
+      "seconds": 6.059
+    },
+    {
+      "step": "clean data",
+      "seconds": 0.089
+    },
+    {
+      "step": "statistics (NumPy)",
+      "seconds": 0.18
+    },
+    {
+      "step": "static graphs",
+      "seconds": 2.732
+    },
+    {
+      "step": "animations",
+      "seconds": 1.245
+    }
+  ],
+  "total_seconds": 16.662,
+  "finished_at": "2026-12-07 07:18:05"
+}

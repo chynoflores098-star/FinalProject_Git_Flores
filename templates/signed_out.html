@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="rx-stage">
+  <div class="rx-eq" data-bars="36" data-mode="flatline" aria-hidden="true"></div>
+  <div class="rx-card">
+    <h2>You are signed out</h2>
+    <p class="rx-muted">Your session has ended. The dashboard needs a new sign-in.</p>
+    <a class="rx-btn" href="{{ url_for('login') }}">Sign in again</a>
+  </div>
+</section>
+{% endblock %}

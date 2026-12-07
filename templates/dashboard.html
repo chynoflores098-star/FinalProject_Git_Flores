@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% block title %}Research Dashboard | AIM-02{% endblock %}
+
+{% block content %}
+<section class="panel anim-fade-up">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Protected Research Workspace &bull; {{ topic_id }}</p>
+      <h2>Acoustic Anomaly Analytics Dashboard</h2>
+    </div>
+    <form method="POST" action="{{ url_for('run_analysis') }}" class="inline-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="checkbox-label">
+        <input type="checkbox" name="reextract" value="1"> Re-extract raw audio
+      </label>
+      <button type="submit" class="btn-primary">Run Analysis</button>
+    </form>
+  </div>
+
+  {% if data_errors %}
+    <div class="flash flash-error">
+      <strong>Artifact Check:</strong>
+      <ul>
+        {% for err in data_errors %}
+          <li>{{ err }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">Pipeline Status</span>
+      <strong class="kpi-value">
+        {% if run_log %}{{ "OK" if run_log.ok else "Failed" }}{% else %}Pending{% endif %}
+      </strong>
+      <small>{% if run_log %}{{ run_log.total_seconds }}s &bull; {{ run_log.finished_at }}{% else %}No run_log.json yet{% endif %}</small>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Cleaned Rows</span>
+      <strong class="kpi-value">
+        {% if cleaning_summary and cleaning_summary.cleaned_rows is defined %}{{ cleaning_summary.cleaned_rows }}{% else %}See Table{% endif %}
+      </strong>
+      <small>After unique filter &amp; cleaning rules</small>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Static Visuals</span>
+      <strong class="kpi-value">{{ static_figures|length }}</strong>
+      <small>PNG plots in protected view</small>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Playable Animations</span>
+      <strong class="kpi-value">{{ animations|length }}</strong>
+      <small>Interactive HTML animations</small>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h3>Descriptive &amp; Group Comparison Summary</h3>
+  {% if desc_headers and desc_rows %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>{% for h in desc_headers %}<th>{{ h }}</th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+          {% for r in desc_rows %}
+            <tr>{% for cell in r %}<td>{{ cell }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">Descriptive statistics table not yet loaded.</p>
+  {% endif %}
+
+  {% if comp_headers and comp_rows %}
+    <h4 class="sub-heading">Normal vs. Anomaly Comparison</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>{% for h in comp_headers %}<th>{{ h }}</th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+          {% for r in comp_rows %}
+            <tr>{% for cell in r %}<td>{{ cell }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h3>Static Visualizations</h3>
+  <div class="media-grid">
+    {% for fig in static_figures %}
+      <article class="media-card">
+        <h4>{{ fig.title }}</h4>
+        <p class="muted">{{ fig.question }}</p>
+        <img
+          src="{{ url_for('serve_static_plot', filename=fig.filename) }}"
+          alt="{{ fig.title }}"
+          class="plot-img"
+        >
+        <p class="finding-note">
+          <strong>Engineering Interpretation:</strong> Review feature spread, central tendency, and tail behavior alongside <code>descriptive.csv</code> and <code>outlier_flags.csv</code>.
+        </p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel">
+  <h3>Playable Data Animations</h3>
+  <div class="media-grid">
+    {% for anim in animations %}
+      <article class="media-card">
+        <h4>{{ anim.title }}</h4>
+        <p class="muted">{{ anim.description }}</p>
+        <iframe
+          src="{{ url_for('serve_animation', filename=anim.filename) }}"
+          title="{{ anim.title }}"
+          class="anim-frame"
+          loading="lazy"
+        ></iframe>
+        <p class="finding-note">
+          <strong>Frame &amp; Progression Meaning:</strong> Use the embedded player controls to step or play/pause through frames and observe how distributions or cumulative observations shift.
+        </p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Signed Out | AIM-02 Analytics{% endblock %}
+
+{% block content %}
+<section class="auth-card signout-card anim-pop-in">
+  <div class="signout-badge anim-float" aria-hidden="true">&#10003;</div>
+  <h2>Session Ended</h2>
+  <p class="lead">
+    You have been signed out safely. Protected dashboard routes, data tables, and output files now require authentication again.
+  </p>
+  <div class="hero-actions">
+    <a href="{{ url_for('login') }}" class="btn-primary">Return to Sign In</a>
+    <a href="{{ url_for('home') }}" class="btn-secondary">Go to Home</a>
+  </div>
+</section>
+{% endblock %}

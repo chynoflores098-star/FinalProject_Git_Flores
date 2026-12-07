@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="rx-panel">
+  <h2>Error {{ code }}</h2>
+  <p>{{ message }}</p>
+  <a class="rx-btn" href="{{ url_for('home') }}">Back to home</a>
+</section>
+{% endblock %}

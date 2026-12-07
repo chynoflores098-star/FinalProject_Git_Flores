@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+instance/
+*.db
+.env
+paste_me.txt

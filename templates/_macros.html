@@ -1,0 +1,13 @@
+{% macro table(t) %}
+{% if t %}
+<div class="rx-scroll">
+<table class="rx-table">
+<thead><tr>{% for h in t.headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in t.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table>
+</div>
+{% if t.total > t.shown %}<p class="rx-muted">Showing the first {{ t.shown }} of {{ t.total }} rows. Download the CSV for all rows.</p>{% endif %}
+{% else %}
+<p class="rx-muted">Not generated yet. Press Run analysis.</p>
+{% endif %}
+{% endmacro %}
